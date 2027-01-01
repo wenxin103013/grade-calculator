@@ -4,10 +4,16 @@
 int main(void) {
     int score = 0;
 
-    printf("請輸入分數 (0-100): ");
-    if (scanf("%d", &score) != 1) {
-        printf("輸入格式錯誤\n");
-        return EXIT_FAILURE;
+    while (1) {
+        printf("請輸入分數 (0-100): ");
+        if (scanf("%d", &score) != 1) {
+            printf("輸入格式錯誤\n");
+            return EXIT_FAILURE;
+        }
+        if (score >= 0 && score <= 100) {
+            break;
+        }
+        printf("分數超出 0-100 範圍，請重新輸入！\n");
     }
 
     char grade = 'F';
@@ -19,8 +25,6 @@ int main(void) {
         grade = 'C';
     } else if (score >= 60) {
         grade = 'D';
-    } else {
-        grade = 'F';
     }
 
     printf("分數: %d, 等第: %c\n", score, grade);
