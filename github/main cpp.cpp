@@ -4,12 +4,25 @@
 int main(void) {
     int score = 0;
 
-    printf("½Ð¿é¤J¤À¼Æ (0-100): ");
+    printf("è«‹è¼¸å…¥åˆ†æ•¸ (0-100): ");
     if (scanf("%d", &score) != 1) {
-        printf("¿é¤J®æ¦¡¿ù»~\n");
+        printf("è¼¸å…¥æ ¼å¼éŒ¯èª¤\n");
         return EXIT_FAILURE;
     }
 
-    printf("§A¿é¤Jªº¤À¼Æ¬O: %d\n", score);
+    char grade = 'F';
+    if (score >= 90) {
+        grade = 'A';
+    } else if (score >= 80) {
+        grade = 'B';
+    } else if (score >= 70) {
+        grade = 'C';
+    } else if (score >= 60) {
+        grade = 'D';
+    } else {
+        grade = 'F';
+    }
+
+    printf("åˆ†æ•¸: %d, ç­‰ç¬¬: %c\n", score, grade);
     return EXIT_SUCCESS;
 }
